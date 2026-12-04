@@ -1,18 +1,30 @@
+import { useEffect, useState } from 'react';
 import { ArchitectureGrid } from './components/ArchitectureGrid';
 import { CredentialsAndContact } from './components/CredentialsAndContact';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Navbar } from './components/Navbar';
 import { SkillsLedger } from './components/SkillsLedger';
 import { IMPACT_METRICS, PROFILE } from './data/portfolioData';
+import { applyTheme, getInitialTheme, getNextTheme, type Theme } from './utils/theme';
 
 export function App() {
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => getNextTheme(prev));
+  };
+
   return (
     <div id="top">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
 
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
       <main id="main-content" className="container">
         <section className="hero" aria-labelledby="hero-heading">

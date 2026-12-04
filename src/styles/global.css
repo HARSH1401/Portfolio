@@ -6,7 +6,6 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
 }
 
 body {
@@ -52,8 +51,8 @@ button {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--text-primary);
-  color: #ffffff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   padding: 8px 14px;
   font-family: var(--font-mono);
   font-size: 0.85rem;
@@ -76,7 +75,7 @@ button {
 /* Header */
 .site-header {
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
@@ -107,10 +106,34 @@ button {
 .nav-link {
   font-size: 0.875rem;
   color: var(--text-secondary);
-  transition: color 0.15s ease;
 }
 
 .nav-link:hover {
+  color: var(--text-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
   color: var(--text-primary);
 }
 
@@ -167,15 +190,15 @@ button {
   gap: 6px;
   padding: 9px 16px;
   border-radius: 6px;
-  background: var(--text-primary);
-  color: #ffffff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: background-color 0.15s ease;
 }
 
 .link-primary:hover {
   background: var(--accent);
+  color: var(--btn-primary-text);
 }
 
 .link-quiet {
@@ -184,7 +207,6 @@ button {
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border-strong);
   padding-bottom: 1px;
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .link-quiet:hover {
@@ -448,7 +470,6 @@ button {
   padding: 3px 9px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .copy-inline:hover {

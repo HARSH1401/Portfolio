@@ -1,9 +1,10 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
+import { getInitialTheme, getNextTheme } from '../utils/theme';
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -14,7 +15,7 @@ import {
   SKILL_GROUPS,
 } from './portfolioData';
 
-describe('portfolioData', () => {
+describe('portfolioData & theming', () => {
   it('contains verified identity and contact details from resume', () => {
     expect(PROFILE.name).toBe('Harsh Sahu');
     expect(PROFILE.email).toBe('vickysahu778@gmail.com');
@@ -36,9 +37,44 @@ describe('portfolioData', () => {
     expect(CERTIFICATIONS.length).toBe(2);
   });
 
-  it('renders the full application cleanly without runtime errors', () => {
+  it('defines matching color tokens for both light and dark themes with no hardcoded overrides', () => {
+    const tokensCss = readFileSync(resolve(process.cwd(), 'src', 'styles', 'tokens.css'), 'utf-8');
+    const globalCss = readFileSync(resolve(process.cwd(), 'src', 'styles', 'global.css'), 'utf-8');
+
+    const requiredTokens = [
+      '--bg-page',
+      '--bg-subtle',
+      '--header-bg',
+      '--text-primary',
+      '--text-secondary',
+      '--text-muted',
+      '--accent',
+      '--accent-hover',
+      '--btn-primary-bg',
+      '--btn-primary-text',
+      '--border',
+      '--border-strong',
+    ];
+
+    const darkSection = tokensCss.split(":root[data-theme='dark']")[1] ?? '';
+    for (const token of requiredTokens) {
+      expect(tokensCss).toContain(token);
+      expect(darkSection).toContain(token);
+    }
+
+    expect(globalCss).not.toMatch(/#ffffff|rgba\(255,\s*255,\s*255/i);
+  });
+
+  it('toggles cleanly between light and dark themes', () => {
+    expect(getInitialTheme()).toBe('light');
+    expect(getNextTheme('light')).toBe('dark');
+    expect(getNextTheme('dark')).toBe('light');
+  });
+
+  it('renders the full application with the theme switch cleanly', () => {
     const html = renderToString(createElement(App));
     expect(html).toContain('Harsh Sahu');
+    expect(html).toContain('Switch to dark theme');
     expect(html).toContain('Goldman Sachs');
     expect(html).toContain('Goods and Services Tax Network (GSTN)');
     expect(html).toContain('Garbage Classification with Images');

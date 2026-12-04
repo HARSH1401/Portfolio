@@ -1,6 +1,10 @@
-:root {
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
   --bg-page: #ffffff;
   --bg-subtle: #f8fafc;
+  --header-bg: rgba(255, 255, 255, 0.92);
 
   --text-primary: #111827;
   --text-secondary: #4b5563;
@@ -8,6 +12,9 @@
 
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
+
+  --btn-primary-bg: #111827;
+  --btn-primary-text: #ffffff;
 
   --border: #e5e7eb;
   --border-strong: #d1d5db;
@@ -17,4 +24,25 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --measure: 760px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-page: #0b0f17;
+  --bg-subtle: #151c28;
+  --header-bg: rgba(11, 15, 23, 0.9);
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+
+  --btn-primary-bg: #f3f4f6;
+  --btn-primary-text: #0b0f17;
+
+  --border: #1f2937;
+  --border-strong: #334155;
 }
