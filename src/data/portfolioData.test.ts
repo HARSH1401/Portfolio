@@ -10,7 +10,6 @@ import {
   ENGAGEMENTS,
   FEATURED_SYSTEMS,
   IMPACT_METRICS,
-  LIFECYCLE_STAGES,
   PROFILE,
   SKILL_GROUPS,
 } from './portfolioData';
@@ -28,10 +27,6 @@ describe('portfolioData', () => {
     expect(existsSync(pdfPath)).toBe(true);
   });
 
-  it('orders post-trade lifecycle stages sequentially from 01 to 04', () => {
-    expect(LIFECYCLE_STAGES.map((stage) => stage.step)).toEqual(['01', '02', '03', '04']);
-  });
-
   it('includes all engagements, systems, metrics, skills, education, and certifications', () => {
     expect(IMPACT_METRICS.length).toBe(4);
     expect(ENGAGEMENTS.map((e) => e.id)).toEqual(['goldman-sachs', 'gstn', 'thesmartbridge']);
@@ -44,7 +39,6 @@ describe('portfolioData', () => {
   it('renders the full application cleanly without runtime errors', () => {
     const html = renderToString(createElement(App));
     expect(html).toContain('Harsh Sahu');
-    expect(html).toContain('Post-Trade Lifecycle Inspector');
     expect(html).toContain('Goldman Sachs');
     expect(html).toContain('Goods and Services Tax Network (GSTN)');
     expect(html).toContain('Garbage Classification with Images');
