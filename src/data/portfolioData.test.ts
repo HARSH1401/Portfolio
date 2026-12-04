@@ -4,6 +4,7 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
+import { ResumeModal } from '../components/ResumeModal';
 import { getInitialTheme, getNextTheme } from '../utils/theme';
 import {
   CERTIFICATIONS,
@@ -45,6 +46,7 @@ describe('portfolioData & theming', () => {
       '--bg-page',
       '--bg-subtle',
       '--header-bg',
+      '--modal-backdrop',
       '--text-primary',
       '--text-secondary',
       '--text-muted',
@@ -71,12 +73,27 @@ describe('portfolioData & theming', () => {
     expect(getNextTheme('dark')).toBe('light');
   });
 
-  it('renders the full application with the theme switch cleanly', () => {
+  it('renders the full application with the theme switch and inline resume actions', () => {
     const html = renderToString(createElement(App));
     expect(html).toContain('Harsh Sahu');
     expect(html).toContain('Switch to dark theme');
+    expect(html).toContain('View Resume');
+    expect(html).toContain('download="Harsh_Sahu_Resume.pdf"');
+    expect(html).not.toContain('Harsh_Sahu_Resume.pdf" target="_blank"');
     expect(html).toContain('Goldman Sachs');
     expect(html).toContain('Goods and Services Tax Network (GSTN)');
     expect(html).toContain('Garbage Classification with Images');
+
+    const closedModalHtml = renderToString(
+      createElement(ResumeModal, { isOpen: false, onClose: () => {} })
+    );
+    expect(closedModalHtml).toBe('');
+
+    const modalHtml = renderToString(
+      createElement(ResumeModal, { isOpen: true, onClose: () => {} })
+    );
+    expect(modalHtml).toContain('role="dialog"');
+    expect(modalHtml).toContain('Download PDF');
+    expect(modalHtml).toContain('./Harsh_Sahu_Resume.pdf#view=FitH');
   });
 });

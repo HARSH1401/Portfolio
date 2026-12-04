@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { CERTIFICATIONS, EDUCATION, PROFILE } from '../data/portfolioData';
 
-export function CredentialsAndContact() {
+interface CredentialsAndContactProps {
+  onOpenResume: () => void;
+}
+
+export function CredentialsAndContact({ onOpenResume }: CredentialsAndContactProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -66,13 +70,15 @@ export function CredentialsAndContact() {
           >
             GitHub ↗
           </a>
+          <button type="button" className="link-quiet link-btn" onClick={onOpenResume}>
+            View Resume
+          </button>
           <a
             href={PROFILE.resumePdfPath}
-            target="_blank"
-            rel="noreferrer"
+            download="Harsh_Sahu_Resume.pdf"
             className="link-quiet"
           >
-            Resume PDF ↗
+            Download PDF
           </a>
           {PROFILE.linkedinUrl ? (
             <a

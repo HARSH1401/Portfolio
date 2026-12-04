@@ -138,6 +138,9 @@ button {
 }
 
 .nav-resume {
+  background: none;
+  border: none;
+  padding: 0;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--accent);
@@ -190,6 +193,7 @@ button {
   gap: 6px;
   padding: 9px 16px;
   border-radius: 6px;
+  border: 1px solid transparent;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   font-size: 0.875rem;
@@ -199,6 +203,12 @@ button {
 .link-primary:hover {
   background: var(--accent);
   color: var(--btn-primary-text);
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
 .link-quiet {
@@ -483,8 +493,120 @@ button {
   color: var(--text-muted);
 }
 
+/* Resume Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(4px);
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 900px;
+  height: min(88vh, 860px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-title {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-download {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+}
+
+.modal-close {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.modal-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-page);
+}
+
+.resume-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.resume-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
 /* Responsive */
 @media (max-width: 680px) {
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-dialog {
+    height: 92vh;
+  }
   .container {
     padding: 0 18px;
   }

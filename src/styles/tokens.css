@@ -5,6 +5,7 @@
   --bg-page: #ffffff;
   --bg-subtle: #f8fafc;
   --header-bg: rgba(255, 255, 255, 0.92);
+  --modal-backdrop: rgba(15, 23, 42, 0.55);
 
   --text-primary: #111827;
   --text-secondary: #4b5563;
@@ -32,6 +33,7 @@
   --bg-page: #0b0f17;
   --bg-subtle: #151c28;
   --header-bg: rgba(11, 15, 23, 0.9);
+  --modal-backdrop: rgba(0, 0, 0, 0.72);
 
   --text-primary: #f3f4f6;
   --text-secondary: #cbd5e1;

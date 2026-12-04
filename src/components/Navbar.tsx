@@ -4,9 +4,10 @@ import type { Theme } from '../utils/theme';
 interface NavbarProps {
   theme: Theme;
   onToggleTheme: () => void;
+  onOpenResume: () => void;
 }
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, onOpenResume }: NavbarProps) {
   const isDark = theme === 'dark';
 
   return (
@@ -72,14 +73,13 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             <span>{isDark ? 'Light' : 'Dark'}</span>
           </button>
 
-          <a
-            href={PROFILE.resumePdfPath}
-            target="_blank"
-            rel="noreferrer"
+          <button
+            type="button"
             className="nav-resume"
+            onClick={onOpenResume}
           >
-            Resume ↗
-          </a>
+            Resume
+          </button>
         </div>
       </div>
     </header>

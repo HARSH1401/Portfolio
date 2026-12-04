@@ -3,12 +3,14 @@ import { ArchitectureGrid } from './components/ArchitectureGrid';
 import { CredentialsAndContact } from './components/CredentialsAndContact';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Navbar } from './components/Navbar';
+import { ResumeModal } from './components/ResumeModal';
 import { SkillsLedger } from './components/SkillsLedger';
 import { IMPACT_METRICS, PROFILE } from './data/portfolioData';
 import { applyTheme, getInitialTheme, getNextTheme, type Theme } from './utils/theme';
 
 export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   useEffect(() => {
     applyTheme(theme);
@@ -24,7 +26,11 @@ export function App() {
         Skip to content
       </a>
 
-      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
+      <Navbar
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onOpenResume={() => setIsResumeOpen(true)}
+      />
 
       <main id="main-content" className="container">
         <section className="hero" aria-labelledby="hero-heading">
@@ -37,13 +43,19 @@ export function App() {
           <p className="hero-summary">{PROFILE.summary}</p>
 
           <div className="hero-links">
+            <button
+              type="button"
+              className="link-primary"
+              onClick={() => setIsResumeOpen(true)}
+            >
+              View Resume
+            </button>
             <a
               href={PROFILE.resumePdfPath}
-              target="_blank"
-              rel="noreferrer"
-              className="link-primary"
+              download="Harsh_Sahu_Resume.pdf"
+              className="link-quiet"
             >
-              Resume PDF ↗
+              Download PDF
             </a>
             <a
               href={PROFILE.githubUrl}
@@ -71,8 +83,10 @@ export function App() {
         <ExperienceSection />
         <ArchitectureGrid />
         <SkillsLedger />
-        <CredentialsAndContact />
+        <CredentialsAndContact onOpenResume={() => setIsResumeOpen(true)} />
       </main>
+
+      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </div>
   );
 }
